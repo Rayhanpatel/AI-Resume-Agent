@@ -62,13 +62,13 @@
       "role": "AI Engineer Intern",
       "dates": "Jun 2026 – Aug 2026",
       "location": "Bethesda, MD (hybrid)",
-      "summary": "Took the agent-memory question from open research to a working MCP service in ten weeks, for a production compliance-AI platform.",
+      "summary": "Ten weeks on agent memory and LLM evaluation for a production compliance-AI platform.",
       "highlights": [
-        "Built the platform's only cross-system scoreboard for agent memory, comparing four existing memory systems (Hindsight, Cognee, Zep and AgentCore Memory) on the LoCoMo and LongMemEval benchmarks, with byte-identical prompts and sha-pinned question sets so runs stay comparable.",
-        "Calibrated the LLM judge against blinded human graders and constructed ground truth before trusting its scores. The rubric, not the judge model, was the accuracy lever.",
-        "Wrote the architecture proposal from the results. The systems tied on easy recall but split on temporal reasoning, so the design routes by use case behind one API contract.",
-        "Implemented the core of the multi-tenant memory MCP service on AWS Lambda and DynamoDB: six operations, tenant access that denies by default, versioned writes and about 125 conformance tests.",
-        "Built a 120+ model capability catalog with live probes for the company's internal AI gateway."
+        "Implemented the save, search, update and forget tools of a multi-tenant agent-memory MCP service on AWS Lambda and DynamoDB, to the lead engineer's specification; reviewed and merged. Built its retrieval-evaluation harness against a frozen answer key.",
+        "Designed a locked benchmark protocol (shared prompts, checksummed question sets) and, with a fellow intern, benchmarked three open-source agent-memory systems (Hindsight, Cognee, Zep/Graphiti) on LoCoMo and LongMemEval.",
+        "Found that a benchmark slice in use was far easier than the full benchmark and replaced it; an early lead disappeared at full scale.",
+        "Validated the LLM judge against three blinded human graders and showed that the scoring rubric, not the choice of judge model, set its false-accept rate.",
+        "Self-initiated side project: catalogued the 120+ models on the internal AI gateway with live capability probes."
       ],
       "tech": [
         "Python",
@@ -84,10 +84,10 @@
       "details": {
         "findings_in_plain_words": "On easy recall the memory systems tie, so the backend choice is a cost decision. On temporal reasoning it is an accuracy decision, so route by use case behind one contract. Abstention often moves opposite to accuracy. Stored extracted observations beat raw logs, which beat summaries. If a frozen index plus a good retriever could pass a memory test, the test measured retrieval, not memory.",
         "how_he_works": "Frozen spec as the contract, guard tests written to fail first, verification against the live deployment before calling anything done, and documents that cite their evidence.",
-        "other_work": "In his first week he built and citation-audited a 98-paper literature corpus on agent memory. He also de-risked the serverless design with an MCP-on-Lambda spike validated by a 12-check acceptance suite against the live function.",
+        "other_work": "Just before his start date he built and citation-audited a 98-paper literature corpus on agent memory. He also built and deployed an MCP-on-Lambda spike, a task given to both interns, that passed a 12-check acceptance suite against the live function.",
         "how_he_got_it": "He built two public prototypes of the company's own problem space (RegSentinel and SDS Intake Agent) before applying. The offer followed.",
         "after": "3E offered him a part-time continuation for fall 2026.",
-        "what_not_to_say": "The specific benchmark scores are internal to 3E. Hindsight, Cognee, Zep and AgentCore Memory are existing memory systems made by others; he benchmarked them, he did not build them. The memory service he built runs on Lambda and DynamoDB, and AgentCore was not its platform. Never describe security issues or vulnerabilities found at 3E or any employer; say only that he built tenant access that denies by default."
+        "what_not_to_say": "The specific benchmark scores are internal to 3E. Hindsight, Cognee and Zep/Graphiti are existing memory systems made by others; he benchmarked them with a fellow intern, he did not build them. AgentCore Memory was not benchmarked and was not the service's platform. The memory service is the lead engineer's design: the lead built its identity, deny-by-default authorization and data layer, and Rayhan implemented its memory tools (save, search, update and forget live; two more operations phase-gated) and a retrieval-evaluation harness. Never say he built the core of the service, wrote its architecture, or built the only scoreboard. Never describe security issues or vulnerabilities found at 3E or any employer. If asked about security, say only that every call his tools make runs through the service's deny-by-default tenant check."
       }
     },
     {
@@ -159,9 +159,9 @@
   "projects": [
     {
       "id": "chat-agent",
-      "title": "Production Chat Agent",
+      "title": "Chat Agent",
       "subtitle": "The agent you can talk to on this site",
-      "kind": "Live system · solo",
+      "kind": "Live and monitored · solo",
       "date": "Jan 2026 – present",
       "featured": true,
       "summary": "A FastAPI and React agent that answers questions about my work. It streams over SSE, screens off-topic messages with a decision model before the expensive call, reads a pasted job post, and keeps chatting when the database, tracing or a model provider is down.",
@@ -234,10 +234,10 @@
       "kind": "YC × Cactus × DeepMind hackathon · team of 4",
       "date": "Apr 2026",
       "featured": true,
-      "summary": "A field assistant for HVAC technicians running Gemma 4 E4B fully on-device. One runtime serves three clients: Chrome, iPhone Safari and Rokid AR glasses over WebRTC.",
+      "summary": "A field assistant for HVAC technicians running Gemma 4 E4B on-device: five of its six tools run locally and one is a gated online search. One runtime serves three clients: Chrome, iPhone Safari and Rokid AR glasses over WebRTC.",
       "metrics": [
         "TTFT 217 ms bare vs 3.9–4.5 s loaded",
-        "6 tools, on-device"
+        "5 of 6 tools on-device"
       ],
       "highlights": [
         "Built the assistant runtime and a six-tool function-calling surface, with the on-device/online boundary enforced in the dispatcher, not just the prompt.",

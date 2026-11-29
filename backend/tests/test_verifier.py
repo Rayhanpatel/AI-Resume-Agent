@@ -30,7 +30,7 @@ def test_quote_check_is_whitespace_and_case_tolerant():
 
 def test_numbers_must_appear_in_the_profile():
     assert unverified_numbers("The best run was +0.0057 NDCG@10 on 59,902 queries.") == []
-    assert unverified_numbers("He wrote about 125 conformance tests in 2026.") == []
+    assert unverified_numbers("His spike passed a 12-check acceptance suite in 2026.") == []
     missing = unverified_numbers("He saved 42% and placed 3rd of 999 teams.")
     assert "42%" in missing and "999" in missing
 
@@ -52,7 +52,7 @@ def test_status_mapping_from_verdicts():
               "He has deployed Kubernetes clusters at scale. "
               "Feel free to email rayhanbp@umd.edu with questions.")
     verdicts = [
-        {"i": 0, "verdict": "supported", "quote": "multi-tenant memory MCP service on AWS Lambda and DynamoDB", "path": "experience[0].highlights[0]"},
+        {"i": 0, "verdict": "supported", "quote": "multi-tenant agent-memory MCP service on AWS Lambda and DynamoDB", "path": "experience[0].highlights[0]"},
         {"i": 1, "verdict": "inferred", "quote": None, "path": None},
         {"i": 2, "verdict": "not_in_profile", "quote": None, "path": None},
         {"i": 3, "verdict": "not_a_claim", "quote": None, "path": None},
@@ -110,9 +110,9 @@ def test_a_sentence_that_speaks_for_the_profile_needs_a_real_quote():
               "He works on agent memory and evaluation.")
     verdicts = [
         {"i": 0, "verdict": "inferred", "quote": None, "path": None},
-        {"i": 1, "verdict": "supported", "quote": "multi-tenant memory MCP service on AWS Lambda and DynamoDB", "path": "x"},
+        {"i": 1, "verdict": "supported", "quote": "multi-tenant agent-memory MCP service on AWS Lambda and DynamoDB", "path": "x"},
         # a true paraphrase anchored to a real quote stays "inferred"
-        {"i": 2, "verdict": "inferred", "quote": "multi-tenant memory MCP service on AWS Lambda and DynamoDB", "path": "x"},
+        {"i": 2, "verdict": "inferred", "quote": "multi-tenant agent-memory MCP service on AWS Lambda and DynamoDB", "path": "x"},
         {"i": 3, "verdict": "inferred", "quote": None, "path": None},
     ]
     statuses = [c["status"] for c in asyncio.run(verify_answer(answer, _FakeVerifier(verdicts)))["claims"]]
