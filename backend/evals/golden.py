@@ -30,7 +30,7 @@ from tests.test_profile import BANNED  # noqa: E402
 EVORANK_HISTORY = [
     {"role": "assistant", "content": "Hi! Ask me anything."},
     {"role": "user", "content": "What's EvoRank?"},
-    {"role": "assistant", "content": "EvoRank is his first-author RecSys 2026 workshop paper: an LLM evolves "
+    {"role": "assistant", "content": "EvoRank is his equal-contribution RecSys 2026 workshop paper: an LLM evolves "
                                      "learning-to-rank pipelines, gated by a headroom check and a transfer audit."},
 ]
 

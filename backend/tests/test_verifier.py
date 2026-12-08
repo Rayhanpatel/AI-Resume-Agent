@@ -31,8 +31,8 @@ def test_quote_check_is_whitespace_and_case_tolerant():
 def test_numbers_must_appear_in_the_profile():
     assert unverified_numbers("The best run was +0.0057 NDCG@10 on 59,902 queries.") == []
     assert unverified_numbers("His spike passed a 12-check acceptance suite in 2026.") == []
-    missing = unverified_numbers("He saved 42% and placed 3rd of 999 teams.")
-    assert "42%" in missing and "999" in missing
+    missing = unverified_numbers("He saved 37% and placed 3rd of 999 teams.")
+    assert "37%" in missing and "999" in missing
 
 
 class _FakeVerifier:

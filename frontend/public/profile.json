@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": "2026-10-31",
+    "updated": "2026-12-08",
     "about_this_file": "Public-safe profile of Rayhan Patel. It is the single source for rayhanpatel.com (rendered by scripts/build.py) and for the agent at chat.rayhanpatel.com (copied in by scripts/sync_chatbot.py). Everything here is public. It never holds a phone number, a street address, internal employer metrics, ticket IDs or colleague names."
   },
   "basics": {
@@ -9,7 +9,7 @@
     "headline": "Software Engineer, AI Agents",
     "focus": "Production agents, agent memory and LLM evaluation",
     "one_liner": "I build AI agents and measure whether they actually work.",
-    "intro": "Agent memory and LLM evaluation at 3E this summer. First-author paper at a RecSys 2026 workshop. Finishing an M.S. in Applied Machine Learning at the University of Maryland.",
+    "intro": "Agent memory and LLM evaluation at 3E this summer. Equal-contribution paper at a RecSys 2026 workshop. Finishing an M.S. in Applied Machine Learning at the University of Maryland.",
     "location": "San Francisco Bay Area, CA",
     "degree_line": "M.S. Applied Machine Learning, University of Maryland, May 2027",
     "availability": "Available June 2027",
@@ -27,7 +27,7 @@
   },
   "about": [
     "I build AI agents and measure whether they actually work. This summer at 3E I took agent memory from an open research question to a working multi-tenant MCP service, and built the benchmark that shaped its design.",
-    "Before that I was a founding engineer at Euler AI, where I shipped a shopping assistant and an LLM-as-a-judge pipeline that measured hallucination across the product. My first-author paper, EvoRank, was presented at a RecSys 2026 workshop.",
+    "Before that I was a founding engineer at Euler AI, where I shipped a shopping assistant and an LLM-as-a-judge pipeline that measured hallucination across the product. My paper EvoRank (equal contribution, with a co-author) was presented at a RecSys 2026 workshop.",
     "I'm finishing an M.S. in Applied Machine Learning at the University of Maryland. From June 2027 I want to work full-time on a team that takes agents, evals and ML systems to production."
   ],
   "looking_for": {
@@ -124,16 +124,35 @@
   ],
   "publications": [
     {
+      "title": "Mirage Discoveries: Separating Signal From Selection Noise in LLM-Driven Program Search",
+      "venue": "Under review",
+      "year": "2026",
+      "authors": "Rayhan Patel and Shabaz Patel (equal contribution)",
+      "byline": "Rayhan Patel*, Shabaz Patel*",
+      "role": "Equal contribution",
+      "summary": "Studies how much of a self-improving loop's reported gain survives selection, since the best of many noisy scores is partly luck.",
+      "result": "",
+      "links": {},
+      "details": {
+        "status": "Under double-blind review. Do not name or guess the venue, and do not describe results beyond the summary, until the paper is accepted or on arXiv. No public PDF yet."
+      },
+      "highlight": true,
+      "tile": "Under review",
+      "thumb": "/research/img/mirage-concept.svg",
+      "thumb_alt": "Concept illustration, not data from the paper: when many candidates are scored with noise, the top measured score is partly luck and falls back on held-out data."
+    },
+    {
       "title": "EvoRank: LLM-Guided Evolution of Multi-Objective Learning-to-Rank Pipelines",
       "venue": "GenAIECommerce 2026, a RecSys 2026 workshop (Minneapolis)",
       "year": "2026",
       "authors": "Rayhan Patel and Shabaz Patel (equal contribution)",
-      "role": "First author, equal contribution",
+      "role": "Equal contribution",
       "summary": "An LLM evolves complete learning-to-rank pipelines (features, models, losses, ensembles) for multi-objective hotel search. The contribution is the audit: a pre-spend headroom gate and a transfer audit on held-out queries.",
       "result": "All three runs beat an Optuna-tuned LambdaMART on relevance (best +0.0057 NDCG@10, p < 0.0001, 59,902 held-out queries), and the best run beat it on every objective. A one-shot late submission would have placed 20th of 340 on the original Kaggle test set.",
       "links": {
         "paper": "https://arxiv.org/abs/2609.22196",
-        "code": "https://github.com/shabazpatel/evorank"
+        "code": "https://github.com/shabazpatel/evorank",
+        "poster": "/research/evorank-poster.pdf"
       },
       "details": {
         "negative_result": "The first campaign, which evolved only the training objective, selected noise: gains on the selection fold vanished on held-out data (+0.0002, p = 0.76) because the effects sat below the fitness fold's noise floor. Widening the search to whole pipelines cleared that floor.",
@@ -141,7 +160,13 @@
         "cost": "About 50 iterations and about $10 of LLM spend per run.",
         "presented": "Presented as a poster on Sep 28, 2026 at RecSys 2026 in Minneapolis.",
         "precise_claim": "Significantly better relevance and conversion at matching revenue. Revenue was positive but inside the noise band."
-      }
+      },
+      "byline": "Rayhan Patel*, Shabaz Patel*",
+      "highlight": true,
+      "thumb": "/research/img/evorank.png",
+      "thumb_alt": "EvoRank overview: frozen data, the LLM evolution loop, and the audit stack (headroom gate, baselines, transfer audit). Figure 1 of the paper.",
+      "tile": "RecSys 2026 Workshop",
+      "bibtex": "@misc{patel2026evorank,\n  title         = {EvoRank: LLM-Guided Evolution of Multi-Objective Learning-to-Rank Pipelines},\n  author        = {Patel, Rayhan and Patel, Shabaz},\n  year          = {2026},\n  eprint        = {2609.22196},\n  archivePrefix = {arXiv},\n  note          = {GenAIECommerce workshop at ACM RecSys 2026}\n}"
     },
     {
       "title": "Building Domain-Specific LLMs Faithful to the Islamic Worldview: Mirage or Technical Possibility?",
@@ -153,7 +178,13 @@
       "result": "Few-shot prompting was the most reliable across models. Fine-tuning on hadith plus IslamQA gave the best F1 (0.402).",
       "links": {
         "paper": "https://arxiv.org/abs/2312.06652"
-      }
+      },
+      "byline": "Shabaz Patel, Hassan Kane, Rayhan Patel",
+      "highlight": false,
+      "tile": "NeurIPS 2023 Workshop",
+      "thumb": "/research/img/neurips2023-method.svg",
+      "thumb_alt": "Method: answers from prompting, RAG over 54K hadith, and fine-tuning are compared with scholar answers using BERTScore and embedding distance.",
+      "bibtex": "@misc{patel2023islamicllm,\n  title         = {Building Domain-Specific LLMs Faithful To The Islamic Worldview: Mirage or Technical Possibility?},\n  author        = {Patel, Shabaz and Kane, Hassan and Patel, Rayhan},\n  year          = {2023},\n  eprint        = {2312.06652},\n  archivePrefix = {arXiv},\n  note          = {Muslims in ML workshop at NeurIPS 2023}\n}"
     }
   ],
   "projects": [
@@ -590,5 +621,90 @@
     "compensation": "For compensation, please contact Rayhan directly at rayhanbp@umd.edu.",
     "internships_or_part_time": "He is looking for full-time roles starting June 2027.",
     "contact": "Email rayhanbp@umd.edu or message him on LinkedIn (linkedin.com/in/rayhan-patel-cs). His resume is at rayhanpatel.com/Rayhan_Patel_Resume.pdf."
+  },
+  "research_page": {
+    "focus": "Reliable automated discovery: LLM-guided program search, evaluation under noise, and search, ranking and agent systems whose reported improvements hold up on unseen data.",
+    "interests": "Science runs as a loop: propose a hypothesis, run the experiment, judge the result, repeat. AI systems are now being built to run that loop themselves, and my work so far is on the judging step, because the best of many noisy scores is partly luck and a loop that cannot tell a real gain from a lucky one ends up rewarding noise. In EvoRank, my co-author and I accept a language model's rewrite of a ranking pipeline only if its gain survives an audit on held-out data, and in Mirage Discoveries we measure how much of a self-improving loop's reported gain survives selection. Next, I want to work on the choosing step, building loops that get better at deciding what to test, first in retrieval and ranking and later where every test is costly, such as choosing treatments in medicine.",
+    "cv": "/Rayhan_Patel_CV.pdf",
+    "news": [
+      {
+        "date": "Dec 2026",
+        "text": "Filed a U.S. provisional patent application with my co-author on the method behind EvoRank."
+      },
+      {
+        "date": "Sep 2026",
+        "text": "Presented EvoRank as a poster at the GenAIECommerce workshop, RecSys 2026, in Minneapolis."
+      },
+      {
+        "date": "Aug 2026",
+        "text": "EvoRank is on arXiv (2609.22196), with code."
+      },
+      {
+        "date": "Jun 2026",
+        "text": "Joined the AI Platform team at 3E for the summer: agent memory and LLM evaluation."
+      },
+      {
+        "date": "Aug 2025",
+        "text": "Started the M.S. in Applied Machine Learning at the University of Maryland."
+      },
+      {
+        "date": "Dec 2023",
+        "text": "Presented our paper on domain-faithful LLMs at the Muslims in ML workshop, NeurIPS 2023."
+      }
+    ],
+    "projects": [
+      {
+        "title": "Tukey: reinforcement learning for automated exploratory data analysis",
+        "context": "MSML610 research project on a problem posed by Prof. G.P. Saggese, University of Maryland",
+        "dates": "Fall 2026",
+        "summary": "A learned policy chooses statistical tests on a data table and outputs a causal graph, scored against the true graph of synthetic data. An attribution study asks which part of the agent produces its gain over a scripted rule; every main comparison was fixed before the sealed test graphs were opened.",
+        "status": "Manuscript in preparation"
+      },
+      {
+        "title": "Learned against engineered landing guidance for a quadrotor",
+        "context": "MSML642 Robot Learning project with D. Meda (instructor: J. Wu), University of Maryland",
+        "dates": "Fall 2026",
+        "summary": "In simulation, a tuned engineered lander against PPO policies whose rewards come from a hand-built grid or from an LLM-informed search, at matched budgets. The protocol was fixed in advance and held-out seeds were run once.",
+        "status": "Manuscript in preparation"
+      },
+      {
+        "title": "Connectome-derived controllers against graph null models",
+        "context": "Self-directed study, sole author",
+        "dates": "Fall 2026",
+        "summary": "Asks whether a controller wired from the fly connectome does better than random graphs on a simulated drone memory task. With a protocol fixed in advance and equivalence tests, it was practically equivalent to four families of null graphs.",
+        "status": "Technical report in preparation"
+      },
+      {
+        "title": "Agent-memory evaluation",
+        "context": "AI Engineer Intern, AI Platform team, 3E (Bethesda, MD)",
+        "dates": "Jun to Aug 2026",
+        "summary": "Wrote the test protocol and, with a fellow intern, compared three open-source agent-memory systems (Hindsight, Cognee, Zep/Graphiti) on LoCoMo and LongMemEval. Found that a benchmark slice in use was far easier than the full benchmark and replaced it. Validated the LLM judge against three blinded human graders: the scoring rubric, not the choice of judge model, set its false-accept rate.",
+        "status": "Industry research"
+      }
+    ],
+    "honors": [
+      {
+        "title": "Winner, Best Scientific and Engineering Application track",
+        "detail": "BigThink × World Labs Hackathon",
+        "date": "Mar 2026"
+      },
+      {
+        "title": "All Builders Welcome Grant",
+        "detail": "AWS re:Invent 2026",
+        "date": "Nov 2026"
+      }
+    ],
+    "bio": "I am an M.S. student in Applied Machine Learning at the University of Maryland, College Park, graduating in May 2027. Before that I completed a B.Tech. in Computer Science and Engineering at B.S. Abdur Rahman Crescent Institute of Science and Technology in Chennai. From June to August 2026 I worked on agent memory and LLM evaluation on the AI Platform team at 3E. I am applying to PhD programs for Fall 2027.",
+    "photo": "/research/img/photo.jpg",
+    "booking": "https://calendar.app.google/3sdxZ8NWs42ZsPjQ8",
+    "booking_note": "To talk about research, you can book a 20-minute video call.",
+    "patents": [
+      {
+        "title": "Method and System for Automated Discovery of Ranking Configurations",
+        "inventors": "Shabaz Patel, Rayhan Patel",
+        "status": "U.S. Provisional Patent Application No. 64/212,807, filed December 4, 2026",
+        "summary": "A self-improving loop for ranking systems: a language model rewrites the ranking pipeline, and only gains that persist under a separate audit are kept. Builds on EvoRank."
+      }
+    ]
   }
 }
