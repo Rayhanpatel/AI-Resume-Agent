@@ -1,10 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#4f46e5;stop-opacity:1" />
-    </linearGradient>
-  </defs>
-  <circle cx="50" cy="50" r="45" fill="url(#grad)"/>
-  <text x="50" y="62" font-family="Arial, sans-serif" font-size="40" font-weight="bold" fill="white" text-anchor="middle">R</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<!-- The header's "RP" mark: ink square, cream letters; inverted in dark mode like the header. Letters: Menlo Bold outlines, nudged to sharpen the 16 px render. -->
+<style>
+  .bg { fill: #15171C; } .fg { fill: #F7F6F2; }
+  @media (prefers-color-scheme: dark) { .bg { fill: #ECEDEF; } .fg { fill: #0E1013; } }
+</style>
+<rect class="bg" width="64" height="64" rx="17"/>
+<path class="fg" transform="translate(0.5 -1.5)" d="M23.06 32.78Q23.89 32.95 24.5 33.57Q25.11 34.18 26 35.95L31.09 46.08H24.98L21.59 38.97Q21.43 38.67 21.19 38.14Q19.7 34.95 17.68 34.95H15.91V46.08H10.34V17.92H18.38Q23.81 17.92 26.18 19.84Q28.55 21.77 28.55 26.11Q28.55 29.01 27.13 30.73Q25.72 32.44 23.06 32.78ZM15.91 22.6V30.27H18.53Q20.81 30.27 21.8 29.38Q22.79 28.48 22.79 26.43Q22.79 24.37 21.81 23.48Q20.83 22.6 18.53 22.6Z M40.64 22.6V30.86H42.92Q45.66 30.86 46.76 29.93Q47.87 29.01 47.87 26.73Q47.87 24.45 46.76 23.52Q45.66 22.6 42.92 22.6ZM35.08 17.92H42.72Q48.54 17.92 51.1 19.99Q53.66 22.07 53.66 26.73Q53.66 31.39 51.1 33.46Q48.54 35.54 42.72 35.54H40.64V46.08H35.08Z"/>
 </svg>
